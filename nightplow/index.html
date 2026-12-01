@@ -75,11 +75,11 @@
   <h1>Night Plow</h1>
   <p class="sub">Privacy policy</p>
   <p class="meta">
-    Panu Automation · Last updated: 2026-11-20 · Applies to version: 1.2
+    Panu Automation · Last updated: 2026-12-01 · Applies to version: 1.2.6
   </p>
 
   <div class="key">
-    <p><strong>Night Plow shows ads, and Google&rsquo;s advertising SDK collects data for them</strong> (see Ads). <strong>With your consent the game also sends anonymous gameplay statistics to GameAnalytics</strong> (see Gameplay statistics). If you use Google Play Games, your achievements are also kept in your Play Games profile (see Google Play Games). Your progress itself stays on your phone. The game has no account of its own.</p>
+    <p><strong>Night Plow shows ads, and Google&rsquo;s advertising SDK collects data for them</strong> (see Ads). <strong>With your consent the game also sends anonymous gameplay statistics to GameAnalytics</strong> (see Gameplay statistics). If you use Google Play Games, your achievements are also kept in your Play Games profile (see Google Play Games). If you buy something in the game, Google Play handles the payment (see Purchases). Your progress itself stays on your phone. The game has no account of its own.</p>
   </div>
   <h2>What the app stores</h2>
   <p>The app keeps your progress in your phone&rsquo;s own app-private storage:</p>
@@ -89,7 +89,8 @@
     <li>your settings: difficulty, sound, camera and whether the tips have been shown</li>
     <li>which radio lines the dispatcher has already said, so she does not repeat herself</li>
     <li>your contracts, achievements and the days you have played in a row, and the day you last took the daily reward</li>
-    <li>whether you have been asked about the evening reminder</li>
+    <li>whether you have been asked about the evening reminder, whether you have seen the welcome screen and whether the game has offered Google Play&rsquo;s rating card</li>
+    <li>whether you have bought Remove ads</li>
   </ul>
   <p>None of this includes a name, an email address, a location, contacts or anything else that could identify you. The data lives only on your device, and uninstalling the app removes it.</p>
 
@@ -106,7 +107,9 @@
   <p>To learn where the game is too hard, too easy or confusing, the game sends gameplay statistics to <strong>GameAnalytics</strong> (GameAnalytics ApS, Denmark), which processes them for us. <strong>Only in the app from Google Play, and only when your answer to the consent form (see Ads) allows it</strong>; otherwise nothing is sent.</p>
   <p>What is sent:</p>
   <ul>
-    <li>game events: a night started and finished (the night&rsquo;s number, the kind of place, stars, points, pay), purchases with the game&rsquo;s own money, ads shown and their outcome, achievements, contracts, the day streak, the tips, the daily reward, and whether the reminder was allowed</li>
+    <li>game events: a night started and finished (the night&rsquo;s number, the kind of place, the difficulty, stars, points, pay), purchases with the game&rsquo;s own money, ads shown and their outcome, achievements, contracts, the day streak, the tips, the tutorial round, the help screens, the main menu, the daily reward, and whether the reminder was allowed</li>
+    <li>that you tapped or bought Remove ads or a coin pack (which one, not its price, and nothing about the payment), and that the game offered an update or Google Play&rsquo;s rating card</li>
+    <li>whether the phone was held upright or on its side</li>
     <li>a random identifier the analytics library creates on your phone, and a session identifier</li>
     <li>the device&rsquo;s model and manufacturer, the Android version, the app&rsquo;s version and the network type</li>
     <li>the time of each event; GameAnalytics derives your country from the connection&rsquo;s IP address</li>
@@ -116,22 +119,29 @@
   <h2>Evening reminder</h2>
   <p>After your second night the app may ask whether it may remind you in the evening that fresh snow has fallen. If you allow it, the phone shows one notification the next evening. The reminder is set on the phone itself; nothing is sent anywhere. You can turn it off in the phone&rsquo;s notification settings.</p>
 
+  <h2>Purchases (Google Play)</h2>
+  <p>The game sells <strong>Remove ads</strong> (a one-time purchase: no more ads between nights; the rewarded ads you choose stay) and <strong>coin packs</strong> for the game&rsquo;s own money. Buying is always your choice; nothing in the game needs it.</p>
+  <p>The purchase is made entirely in <strong>Google Play</strong>, under Google&rsquo;s terms and privacy policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). The game never sees your name, your card or any other payment details: it only learns from Google Play which product was bought, so it can pay the coins or switch the ads off, and it asks Google Play once a session whether you own Remove ads (so a reinstall keeps it). Refunds go through Google Play.</p>
+
+  <h2>Updates and ratings (Google Play)</h2>
+  <p>Once a session the game asks Google Play whether a newer version is out; if one is, the garage offers to update and Google Play does the rest. After a good night the game may ask Google Play to show its rating card, once; Google decides whether it appears, and the game never sees whether or what you rated.</p>
+
   <h2>Google Play Games</h2>
   <p>The game&rsquo;s achievements are also unlocked in <strong>Google Play Games</strong> when you are signed in there (Google signs you in when the game starts, and you can decline). Google keeps them in your Play Games profile under Google&rsquo;s own privacy policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>. The game does not read your Play Games profile; it only tells Google which achievement you earned and opens Google&rsquo;s list of them.</p>
 
   <h2>Permissions</h2>
-  <p>The game itself asks for one permission: <strong>notifications</strong> (<code>POST_NOTIFICATIONS</code>, the evening reminder; Android asks you first). The rest come from Google&rsquo;s advertising and Play Games libraries:</p>
+  <p>The game itself asks for one permission: <strong>notifications</strong> (<code>POST_NOTIFICATIONS</code>, the evening reminder; Android asks you first). The rest come from Google&rsquo;s advertising, Play Games and Play Billing libraries:</p>
   <pre>INTERNET, ACCESS_NETWORK_STATE, com.google.android.gms.permission.AD_ID,
 ACCESS_ADSERVICES_AD_ID, ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS,
-WAKE_LOCK, FOREGROUND_SERVICE, RECEIVE_BOOT_COMPLETED</pre>
-  <p>(<code>RECEIVE_BOOT_COMPLETED</code> keeps the evening reminder set after the phone restarts. Read off the 1.2 build with <code>aapt dump permissions</code>, 20.11.2026.)</p>
-  <p>The game plays offline; the network is used for the ads, the gameplay statistics and Google Play Games. You can check the permissions yourself on the app&rsquo;s Play Store page under &ldquo;App permissions&rdquo;.</p>
+WAKE_LOCK, FOREGROUND_SERVICE, RECEIVE_BOOT_COMPLETED, com.android.vending.BILLING</pre>
+  <p>(<code>RECEIVE_BOOT_COMPLETED</code> keeps the evening reminder set after the phone restarts; <code>BILLING</code> lets Google Play handle the purchases. Read off the 1.2.6 build&rsquo;s manifest, 1.12.2026.)</p>
+  <p>The game plays offline; the network is used for the ads, the gameplay statistics, Google Play Games, purchases and the update check. You can check the permissions yourself on the app&rsquo;s Play Store page under &ldquo;App permissions&rdquo;.</p>
 
   <h2>Ads</h2>
   <p>The game shows ads from Google&rsquo;s ad network (Google AdMob). There are two kinds:</p>
   <ul>
-    <li><strong>Rewarded ads</strong> you choose to watch: after a night, to double that night&rsquo;s pay, and once a day in the garage for the daily reward. Closing one early costs nothing.</li>
-    <li><strong>A break between nights</strong>: now and then a full-screen ad when you start the next night from the garage, at most once every three minutes, never before your third night, never while you drive.</li>
+    <li><strong>Rewarded ads</strong> you choose to watch: after a night, to double that night&rsquo;s pay or to get back what fines took off it, and once a day in the garage for the daily reward. Closing one early costs nothing.</li>
+    <li><strong>A break between nights</strong>: now and then a full-screen ad when you start the next night from the garage, at most once every three minutes, never before your third night, never while you drive, and never once you have bought Remove ads.</li>
   </ul>
   <p>No ad is ever the only way forward in the game.</p>
   <p><strong>Consent.</strong> In the EU, the EEA and the UK the app shows Google&rsquo;s consent form (UMP) before the first ad request. Your answer is stored on the device. If you do not consent, ads may still be shown but not personalised. You can change your choice at any time: <strong>Pause menu → Privacy options</strong>.</p>
