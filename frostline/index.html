@@ -75,46 +75,70 @@
   <h1>Frostline Rally</h1>
   <p class="sub">Privacy policy</p>
   <p class="meta">
-    Panu Automation · Last updated: 2026-11-10 · Applies to version: 2.1.1
+    Panu Automation · Last updated: 2026-12-03 · Applies to version: 2.1.2
   </p>
 
   <div class="key">
-    <p><strong>Frostline Rally shows ads, and Google&rsquo;s advertising SDK collects data for them</strong> (see Ads). The game itself sends nothing anywhere: your progress stays on your phone. There is no account and no sign-in.</p>
+    <p><strong>Frostline Rally shows ads, and Google&rsquo;s advertising SDK collects data for them</strong> (see Ads). <strong>With your consent the game also sends anonymous gameplay statistics to GameAnalytics</strong> (see Gameplay statistics). Your progress itself stays on your phone. There is no account and no sign-in.</p>
   </div>
-  <h2>What the app stores</h2>
+  <h2 id="what-the-app-stores">What the app stores</h2>
   <p>The app keeps your progress in your phone&rsquo;s own app-private storage:</p>
   <ul>
     <li>your coins, experience, cars, upgrades and paints</li>
     <li>your best lap on each track with its replay, and your medals, places and championship results</li>
-    <li>the daily reward chest&rsquo;s day and streak</li>
-    <li>your settings: sound, camera and whether the first race&rsquo;s tips have been shown</li>
+    <li>the daily reward chest&rsquo;s day and streak, and your best on each Track of the Day</li>
+    <li>your settings: sound, music, the announcer, vibration, the reminder, the UI size, the colour palette, the camera and whether the first race&rsquo;s tips have been shown</li>
+    <li>the number of races finished, and whether the rating card and the reminder have been asked for</li>
   </ul>
   <p>None of this includes a name, an email address, a location, contacts or anything else that could identify you. The data lives only on your device, and uninstalling the app removes it.</p>
 
-  <h2>What the game itself does not do</h2>
+  <h2 id="what-the-game-itself-does-not-do">What the game itself does not do</h2>
   <ul>
-    <li>does not send your progress or any other game data anywhere</li>
-    <li>uses no analytics or tracking of its own</li>
+    <li>does not send your saved progress anywhere</li>
     <li>does not ask for a name, an email address or any other contact details</li>
+    <li>does not read your contacts, photos, files or precise location</li>
     <li>does not sell data to anyone</li>
   </ul>
   <p>For the ads, Google&rsquo;s advertising SDK collects and shares with Google the data described under Ads.</p>
 
-  <h2>Permissions</h2>
-  <p>The game itself asks for no permissions. Google&rsquo;s advertising SDK adds its own:</p>
+  <h2 id="gameplay-statistics-gameanalytics">Gameplay statistics (GameAnalytics)</h2>
+  <p>To learn which tracks are too hard, where players stop and how the ads are received, the game sends gameplay statistics to <strong>GameAnalytics</strong> (GameAnalytics ApS, Denmark), which processes them for us. <strong>Only in the app from Google Play, and only when your answer to the consent form (see Ads) allows it</strong>; otherwise nothing is sent.</p>
+  <p>What is sent:</p>
+  <ul>
+    <li>game events: a race, time trial, championship leg or Track of the Day started, finished or left (the track, the mode, the place or medal, the time), a championship&rsquo;s result, the garage opened, purchases with the game&rsquo;s own coins, the daily chest, a level reached, the first race&rsquo;s tips, the Share line, ads shown and their outcome, a car tried for one race, and whether the reminder was allowed</li>
+    <li>that the game offered an update or Google Play&rsquo;s rating card</li>
+    <li>whether you steer by touch or with keys</li>
+    <li>a random identifier the analytics library creates on your phone, and a session identifier</li>
+    <li>the device&rsquo;s model and manufacturer, the Android version, the app&rsquo;s version and the network type</li>
+    <li>the time of each event; GameAnalytics derives your country from the connection&rsquo;s IP address</li>
+  </ul>
+  <p>It contains no name, email, advertising ID or precise location. It is encrypted in transit (TLS) and used only for statistics about the game. GameAnalytics&rsquo; privacy policy: <a href="https://gameanalytics.com/privacy">https://gameanalytics.com/privacy</a>. Turning the consent off (<strong>Pause menu → Privacy options</strong>) stops it. To have the statistics deleted, see Deleting your data.</p>
+
+  <h2 id="reminder">Reminder</h2>
+  <p>After your second race the app may ask whether it may remind you the next evening that a new Track of the Day is waiting. If you allow it, the phone shows one notification the next evening. The reminder is set on the phone itself; nothing is sent anywhere. You can turn it off in the <strong>Pause menu</strong> (Reminder) or in the phone&rsquo;s notification settings.</p>
+
+  <h2 id="vibration">Vibration</h2>
+  <p>The phone vibrates briefly when you hit a snow bank, overtake or finish, if your phone allows it. It can be turned off in the <strong>Pause menu</strong>. Nothing is sent anywhere.</p>
+
+  <h2 id="updates-and-ratings-google-play">Updates and ratings (Google Play)</h2>
+  <p>Once a session the game asks Google Play whether a newer version is out; if one is, the garage offers to update and Google Play does the rest. After a good race the game may ask Google Play to show its rating card, once; Google decides whether it appears, and the game never sees whether or what you rated.</p>
+
+  <h2 id="permissions">Permissions</h2>
+  <p>The game itself asks for two permissions: <strong>notifications</strong> (<code>POST_NOTIFICATIONS</code>, the reminder; Android asks you first) and <strong>vibration</strong> (<code>VIBRATE</code>). The rest come from Google&rsquo;s advertising library and the reminder&rsquo;s scheduling:</p>
   <pre>INTERNET, ACCESS_NETWORK_STATE, com.google.android.gms.permission.AD_ID,
 ACCESS_ADSERVICES_AD_ID, ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS,
-WAKE_LOCK, FOREGROUND_SERVICE</pre>
-  <p>The game plays offline; the network is used for the ads only. You can check the permissions yourself on the app&rsquo;s Play Store page under &ldquo;App permissions&rdquo;.</p>
+WAKE_LOCK, FOREGROUND_SERVICE, RECEIVE_BOOT_COMPLETED</pre>
+  <p>(<code>RECEIVE_BOOT_COMPLETED</code> keeps the reminder set after the phone restarts.)</p>
+  <p>The game plays offline; the network is used for the ads, the gameplay statistics and the update check. You can check the permissions yourself on the app&rsquo;s Play Store page under &ldquo;App permissions&rdquo;.</p>
 
-  <h2>Ads</h2>
+  <h2 id="ads">Ads</h2>
   <p>The game shows ads from Google&rsquo;s ad network (Google AdMob). There are two kinds:</p>
   <ul>
-    <li><strong>A rewarded ad</strong> you choose to watch after a race, to double that race&rsquo;s coins. Closing it early costs nothing.</li>
-    <li><strong>A break between races</strong>: now and then a full-screen ad when you go on from a race&rsquo;s result, at most once every three minutes, never in your first minutes of play, never while you race.</li>
+    <li><strong>Rewarded ads</strong> you choose to watch: after a race, to double that race&rsquo;s coins; in the garage, to double the daily chest or to try a car you do not own for one race. Closing one early costs nothing.</li>
+    <li><strong>A break between races</strong>: now and then a full-screen ad when you go on from a race&rsquo;s result, at most once every three minutes, never in your first races, never before a retry of a race you did not finish on the podium, never while you race.</li>
   </ul>
   <p>No ad is ever the only way forward in the game.</p>
-  <p><strong>Consent.</strong> In the EU, the EEA and the UK the app shows Google&rsquo;s consent form (UMP) before the first ad request. Your answer is stored on the device. If you do not consent, ads may still be shown but not personalised. You can change your choice at any time: <strong>Pause menu → Privacy options</strong>.</p>
+  <p><strong>Consent.</strong> In the EU, the EEA and the UK the app shows Google&rsquo;s consent form (UMP) before the first ad request. Your answer is stored on the device. If you do not consent, ads may still be shown but not personalised, and no gameplay statistics are sent. You can change your choice at any time: <strong>Pause menu → Privacy options</strong>.</p>
   <p><strong>What the ad SDK collects.</strong> According to Google&rsquo;s own disclosure, the ad SDK collects and shares with Google, for advertising, analytics and fraud prevention:</p>
   <ul>
     <li>the device&rsquo;s IP address, from which a general location can be estimated</li>
@@ -124,13 +148,19 @@ WAKE_LOCK, FOREGROUND_SERVICE</pre>
   </ul>
   <p>It is encrypted in transit (TLS). The advertising ID can be reset or deleted in the phone&rsquo;s settings. How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>.</p>
 
-  <h2>Children</h2>
+  <h2 id="deleting-your-data">Deleting your data</h2>
+  <p><strong>Gameplay statistics.</strong> You can have the statistics GameAnalytics holds for you deleted. Open the <strong>Pause menu</strong>: under its buttons the game shows your <strong>statistics ID</strong> (it appears once statistics have been sent from your phone). Email that ID to <strong>info@panu-automation.com</strong> and ask for deletion. We have GameAnalytics delete everything linked to it, within one month, and confirm by email. The ID is needed because the statistics hold no name or email address, so there is no other way to find yours. You can also ask what is held for the ID.</p>
+  <p>What is deleted: every gameplay event and identifier linked to that ID; none of it is kept. Statistics nobody asks to delete are kept for as long as Frostline Rally uses GameAnalytics.</p>
+  <p><strong>Your progress</strong> lives only on your phone: uninstalling the app, or clearing its data in the phone&rsquo;s settings, deletes it.</p>
+  <p><strong>Google&rsquo;s data</strong> (ads) is Google&rsquo;s to delete: see <a href="https://myaccount.google.com/data-and-privacy">https://myaccount.google.com/data-and-privacy</a>; the advertising ID can be reset or deleted in the phone&rsquo;s settings.</p>
+
+  <h2 id="children">Children</h2>
   <p>The game is intended for ages 13 and over and is not directed at children. No data is knowingly collected from anyone under 13.</p>
 
-  <h2>If this changes</h2>
+  <h2 id="if-this-changes">If this changes</h2>
   <p>If the app starts collecting or sending anything this page does not mention, <strong>this page will be updated before that version is published</strong>, and the Play Store Data safety declaration with it.</p>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact</h2>
   <p>Panu Automation<br>
   <a href="mailto:info@panu-automation.com">info@panu-automation.com</a></p>
   <footer>
