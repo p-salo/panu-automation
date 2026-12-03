@@ -75,7 +75,7 @@
   <h1>Night Plow</h1>
   <p class="sub">Privacy policy</p>
   <p class="meta">
-    Panu Automation · Last updated: 2026-12-01 · Applies to version: 1.2.6
+    Panu Automation · Last updated: 2026-12-04 · Applies to version: 1.2.7
   </p>
 
   <div class="key">
@@ -84,13 +84,14 @@
   <h2>What the app stores</h2>
   <p>The app keeps your progress in your phone&rsquo;s own app-private storage:</p>
   <ul>
-    <li>your money, upgrades, paint jobs and the number of nights played</li>
+    <li>your money, trucks, upgrades, paint jobs and the number of nights played</li>
     <li>your best stars and scores for each place</li>
     <li>your settings: difficulty, sound, camera and whether the tips have been shown</li>
     <li>which radio lines the dispatcher has already said, so she does not repeat herself</li>
     <li>your contracts, achievements and the days you have played in a row, and the day you last took the daily reward</li>
     <li>whether you have been asked about the evening reminder, whether you have seen the welcome screen and whether the game has offered Google Play&rsquo;s rating card</li>
     <li>whether you have bought Remove ads</li>
+    <li>which of the game&rsquo;s two ways to start your installation was given, and which of the first nights&rsquo; steps have already been counted in the statistics (so each is counted once)</li>
   </ul>
   <p>None of this includes a name, an email address, a location, contacts or anything else that could identify you. The data lives only on your device, and uninstalling the app removes it.</p>
 
@@ -107,14 +108,15 @@
   <p>To learn where the game is too hard, too easy or confusing, the game sends gameplay statistics to <strong>GameAnalytics</strong> (GameAnalytics ApS, Denmark), which processes them for us. <strong>Only in the app from Google Play, and only when your answer to the consent form (see Ads) allows it</strong>; otherwise nothing is sent.</p>
   <p>What is sent:</p>
   <ul>
-    <li>game events: a night started and finished (the night&rsquo;s number, the kind of place, the difficulty, stars, points, pay), purchases with the game&rsquo;s own money, ads shown and their outcome, achievements, contracts, the day streak, the tips, the tutorial round, the help screens, the main menu, the daily reward, and whether the reminder was allowed</li>
-    <li>that you tapped or bought Remove ads or a coin pack (which one, not its price, and nothing about the payment), and that the game offered an update or Google Play&rsquo;s rating card</li>
+    <li>game events: a night started and finished (the night&rsquo;s number, the kind of place, the difficulty, stars, points, pay), purchases with the game&rsquo;s own money, ads shown and their outcome, achievements, contracts, the day streak, the tips, the tutorial round, the help screens, the main menu, the city map, the side jobs, trying a truck, the daily reward, a suggestion to try Easy, and whether the reminder was allowed</li>
+    <li>that the game offered an update or Google Play&rsquo;s rating card</li>
     <li>whether the phone was held upright or on its side</li>
+    <li>which of the game&rsquo;s two ways to start (the tutorial round first, or the start menu first) your installation was given at random, and how far a new player got through the first nights</li>
     <li>a random identifier the analytics library creates on your phone, and a session identifier</li>
     <li>the device&rsquo;s model and manufacturer, the Android version, the app&rsquo;s version and the network type</li>
     <li>the time of each event; GameAnalytics derives your country from the connection&rsquo;s IP address</li>
   </ul>
-  <p>It contains no name, email, advertising ID or precise location. It is encrypted in transit (TLS) and used only for statistics about the game. GameAnalytics&rsquo; privacy policy: <a href="https://gameanalytics.com/privacy">https://gameanalytics.com/privacy</a>. Turning the consent off (<strong>Pause menu → Privacy options</strong>) stops it.</p>
+  <p>It contains no name, email, advertising ID or precise location. It is encrypted in transit (TLS) and used only for statistics about the game. GameAnalytics&rsquo; privacy policy: <a href="https://gameanalytics.com/privacy">https://gameanalytics.com/privacy</a>. Turning the consent off (<strong>Pause menu → Privacy options</strong>) stops it. Purchases are not part of the statistics. To have the statistics deleted, see Deleting your data.</p>
 
   <h2>Evening reminder</h2>
   <p>After your second night the app may ask whether it may remind you in the evening that fresh snow has fallen. If you allow it, the phone shows one notification the next evening. The reminder is set on the phone itself; nothing is sent anywhere. You can turn it off in the phone&rsquo;s notification settings.</p>
@@ -134,13 +136,13 @@
   <pre>INTERNET, ACCESS_NETWORK_STATE, com.google.android.gms.permission.AD_ID,
 ACCESS_ADSERVICES_AD_ID, ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS,
 WAKE_LOCK, FOREGROUND_SERVICE, RECEIVE_BOOT_COMPLETED, com.android.vending.BILLING</pre>
-  <p>(<code>RECEIVE_BOOT_COMPLETED</code> keeps the evening reminder set after the phone restarts; <code>BILLING</code> lets Google Play handle the purchases. Read off the 1.2.6 build&rsquo;s manifest, 1.12.2026.)</p>
+  <p>(<code>RECEIVE_BOOT_COMPLETED</code> keeps the evening reminder set after the phone restarts; <code>BILLING</code> lets Google Play handle the purchases. Read off the 1.2.7 build&rsquo;s manifest, 4.12.2026: the same as 1.2.6.)</p>
   <p>The game plays offline; the network is used for the ads, the gameplay statistics, Google Play Games, purchases and the update check. You can check the permissions yourself on the app&rsquo;s Play Store page under &ldquo;App permissions&rdquo;.</p>
 
   <h2>Ads</h2>
   <p>The game shows ads from Google&rsquo;s ad network (Google AdMob). There are two kinds:</p>
   <ul>
-    <li><strong>Rewarded ads</strong> you choose to watch: after a night, to double that night&rsquo;s pay or to get back what fines took off it, and once a day in the garage for the daily reward. Closing one early costs nothing.</li>
+    <li><strong>Rewarded ads</strong> you choose to watch: after a night, to double that night&rsquo;s pay or to get back what fines took off it; in the garage, to try a truck you do not own for one night; and once a day in the garage for the daily reward. Closing one early costs nothing.</li>
     <li><strong>A break between nights</strong>: now and then a full-screen ad when you start the next night from the garage, at most once every three minutes, never before your third night, never while you drive, and never once you have bought Remove ads.</li>
   </ul>
   <p>No ad is ever the only way forward in the game.</p>
@@ -153,6 +155,11 @@ WAKE_LOCK, FOREGROUND_SERVICE, RECEIVE_BOOT_COMPLETED, com.android.vending.BILLI
     <li>device identifiers: the advertising ID and the app set ID</li>
   </ul>
   <p>It is encrypted in transit (TLS). The advertising ID can be reset or deleted in the phone&rsquo;s settings. How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>.</p>
+
+  <h2>Deleting your data</h2>
+  <p><strong>Gameplay statistics.</strong> You can have the statistics GameAnalytics holds for you deleted. Open the <strong>Pause menu</strong>: under its buttons the game shows your <strong>statistics ID</strong> (it appears once statistics have been sent from your phone). Email that ID to <strong>nightplow@panu-automation.com</strong> and ask for deletion. We have GameAnalytics delete everything linked to it, within one month, and confirm by email. The ID is needed because the statistics hold no name or email address, so there is no other way to find yours. You can also ask what is held for the ID.</p>
+  <p><strong>Your progress</strong> lives only on your phone: uninstalling the app, or clearing its data in the phone&rsquo;s settings, deletes it.</p>
+  <p><strong>Google&rsquo;s data</strong> (ads, Google Play Games, purchases) is Google&rsquo;s to delete: see <a href="https://myaccount.google.com/data-and-privacy">https://myaccount.google.com/data-and-privacy</a>; the advertising ID can be reset or deleted in the phone&rsquo;s settings.</p>
 
   <h2>Children</h2>
   <p>The game is intended for ages 13 and over and is not directed at children. No data is knowingly collected from anyone under 13.</p>
